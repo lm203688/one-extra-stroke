@@ -1,0 +1,602 @@
+[
+ {
+  "start": "4+4=9",
+  "final": "4+4=8",
+  "tag": "add1",
+  "kind": "undo",
+  "solve": [
+   4,
+   4
+  ]
+ },
+ {
+  "start": "9+1=9",
+  "final": "8+1=9",
+  "tag": "add1",
+  "kind": "undo",
+  "solve": [
+   0,
+   4
+  ]
+ },
+ {
+  "start": "5+2=1",
+  "final": "5+2=7",
+  "tag": "add1",
+  "kind": "undo",
+  "solve": [
+   4,
+   0
+  ]
+ },
+ {
+  "start": "9+4=7",
+  "final": "3+4=7",
+  "tag": "add1",
+  "kind": "undo",
+  "solve": [
+   0,
+   5
+  ]
+ },
+ {
+  "start": "9+1=4",
+  "final": "3+1=4",
+  "tag": "add1",
+  "kind": "undo",
+  "solve": [
+   0,
+   5
+  ]
+ },
+ {
+  "start": "1+7=6",
+  "final": "1+7=8",
+  "tag": "add1",
+  "kind": "undo",
+  "solve": [
+   4,
+   1
+  ]
+ },
+ {
+  "start": "5+9=8",
+  "final": "5+3=8",
+  "tag": "add1",
+  "kind": "undo",
+  "solve": [
+   2,
+   5
+  ]
+ },
+ {
+  "start": "6+4=9",
+  "final": "5+4=9",
+  "tag": "add1",
+  "kind": "undo",
+  "solve": [
+   0,
+   4
+  ]
+ },
+ {
+  "start": "7+1=6",
+  "final": "7+1=8",
+  "tag": "add1",
+  "kind": "undo",
+  "solve": [
+   4,
+   1
+  ]
+ },
+ {
+  "start": "4+1=6",
+  "final": "4+1=5",
+  "tag": "add1",
+  "kind": "undo",
+  "solve": [
+   4,
+   4
+  ]
+ },
+ {
+  "start": "7-2=6",
+  "final": "7-2=5",
+  "tag": "sub1",
+  "kind": "undo",
+  "solve": [
+   4,
+   4
+  ]
+ },
+ {
+  "start": "7-9=4",
+  "final": "7-3=4",
+  "tag": "sub1",
+  "kind": "undo",
+  "solve": [
+   2,
+   5
+  ]
+ },
+ {
+  "start": "7-1=5",
+  "final": "7-1=6",
+  "tag": "sub1",
+  "kind": "undo",
+  "solve": [
+   4,
+   4
+  ]
+ },
+ {
+  "start": "3-8=1",
+  "final": "9-8=1",
+  "tag": "sub1",
+  "kind": "undo",
+  "solve": [
+   0,
+   5
+  ]
+ },
+ {
+  "start": "8-5=4",
+  "final": "9-5=4",
+  "tag": "sub1",
+  "kind": "undo",
+  "solve": [
+   0,
+   4
+  ]
+ },
+ {
+  "start": "8-1=5",
+  "final": "6-1=5",
+  "tag": "sub1",
+  "kind": "undo",
+  "solve": [
+   0,
+   1
+  ]
+ },
+ {
+  "start": "0-1=7",
+  "final": "8-1=7",
+  "tag": "sub1",
+  "kind": "undo",
+  "solve": [
+   0,
+   6
+  ]
+ },
+ {
+  "start": "6-4=4",
+  "final": "8-4=4",
+  "tag": "sub1",
+  "kind": "undo",
+  "solve": [
+   0,
+   1
+  ]
+ },
+ {
+  "start": "9-1=9",
+  "final": "9-1=8",
+  "tag": "sub1",
+  "kind": "undo",
+  "solve": [
+   4,
+   4
+  ]
+ },
+ {
+  "start": "9-8=3",
+  "final": "9-6=3",
+  "tag": "sub1",
+  "kind": "undo",
+  "solve": [
+   2,
+   1
+  ]
+ },
+ {
+  "start": "59+16=77",
+  "final": "59+18=77",
+  "tag": "add2",
+  "kind": "undo",
+  "solve": [
+   4,
+   1
+  ]
+ },
+ {
+  "start": "56+15=73",
+  "final": "58+15=73",
+  "tag": "add2",
+  "kind": "undo",
+  "solve": [
+   1,
+   1
+  ]
+ },
+ {
+  "start": "26+71=57",
+  "final": "26+71=97",
+  "tag": "add2",
+  "kind": "undo",
+  "solve": [
+   6,
+   1
+  ]
+ },
+ {
+  "start": "35+99=94",
+  "final": "35+59=94",
+  "tag": "add2",
+  "kind": "undo",
+  "solve": [
+   3,
+   1
+  ]
+ },
+ {
+  "start": "38+35=13",
+  "final": "38+35=73",
+  "tag": "add2",
+  "kind": "undo",
+  "solve": [
+   6,
+   0
+  ]
+ },
+ {
+  "start": "75+21=98",
+  "final": "75+21=96",
+  "tag": "add2",
+  "kind": "undo",
+  "solve": [
+   7,
+   1
+  ]
+ },
+ {
+  "start": "78+30=48",
+  "final": "18+30=48",
+  "tag": "add2",
+  "kind": "undo",
+  "solve": [
+   0,
+   0
+  ]
+ },
+ {
+  "start": "11+87=99",
+  "final": "11+87=98",
+  "tag": "add2",
+  "kind": "undo",
+  "solve": [
+   7,
+   4
+  ]
+ },
+ {
+  "start": "35+59=88",
+  "final": "35+53=88",
+  "tag": "add2",
+  "kind": "undo",
+  "solve": [
+   4,
+   5
+  ]
+ },
+ {
+  "start": "51+47=88",
+  "final": "51+47=98",
+  "tag": "add2",
+  "kind": "undo",
+  "solve": [
+   6,
+   4
+  ]
+ },
+ {
+  "start": "76-22=64",
+  "final": "76-22=54",
+  "tag": "sub2",
+  "kind": "undo",
+  "solve": [
+   6,
+   4
+  ]
+ },
+ {
+  "start": "14-63=11",
+  "final": "74-63=11",
+  "tag": "sub2",
+  "kind": "undo",
+  "solve": [
+   0,
+   0
+  ]
+ },
+ {
+  "start": "94-68=36",
+  "final": "94-58=36",
+  "tag": "sub2",
+  "kind": "undo",
+  "solve": [
+   3,
+   4
+  ]
+ },
+ {
+  "start": "78-35=39",
+  "final": "78-39=39",
+  "tag": "sub2",
+  "kind": "undo",
+  "solve": [
+   4,
+   1
+  ]
+ },
+ {
+  "start": "66-14=62",
+  "final": "66-14=52",
+  "tag": "sub2",
+  "kind": "undo",
+  "solve": [
+   6,
+   4
+  ]
+ },
+ {
+  "start": "77-23=64",
+  "final": "77-23=54",
+  "tag": "sub2",
+  "kind": "undo",
+  "solve": [
+   6,
+   4
+  ]
+ },
+ {
+  "start": "81-40=51",
+  "final": "91-40=51",
+  "tag": "sub2",
+  "kind": "undo",
+  "solve": [
+   0,
+   4
+  ]
+ },
+ {
+  "start": "87-15=52",
+  "final": "67-15=52",
+  "tag": "sub2",
+  "kind": "undo",
+  "solve": [
+   0,
+   1
+  ]
+ },
+ {
+  "start": "86-72=16",
+  "final": "88-72=16",
+  "tag": "sub2",
+  "kind": "undo",
+  "solve": [
+   1,
+   1
+  ]
+ },
+ {
+  "start": "54-29=31",
+  "final": "54-23=31",
+  "tag": "sub2",
+  "kind": "undo",
+  "solve": [
+   4,
+   5
+  ]
+ },
+ {
+  "start": "15+48-33=22",
+  "final": "15+40-33=22",
+  "tag": "mix",
+  "kind": "undo",
+  "solve": [
+   4,
+   6
+  ]
+ },
+ {
+  "start": "39+96-26=49",
+  "final": "39+36-26=49",
+  "tag": "mix",
+  "kind": "undo",
+  "solve": [
+   3,
+   5
+  ]
+ },
+ {
+  "start": "29+32-15=48",
+  "final": "29+32-15=46",
+  "tag": "mix",
+  "kind": "undo",
+  "solve": [
+   10,
+   1
+  ]
+ },
+ {
+  "start": "18+10-4=25",
+  "final": "19+10-4=25",
+  "tag": "mix",
+  "kind": "undo",
+  "solve": [
+   1,
+   4
+  ]
+ },
+ {
+  "start": "29+22-26=23",
+  "final": "29+22-28=23",
+  "tag": "mix",
+  "kind": "undo",
+  "solve": [
+   7,
+   1
+  ]
+ },
+ {
+  "start": "12+23-29=10",
+  "final": "12+23-25=10",
+  "tag": "mix",
+  "kind": "undo",
+  "solve": [
+   7,
+   1
+  ]
+ },
+ {
+  "start": "15+32-18=33",
+  "final": "19+32-18=33",
+  "tag": "mix",
+  "kind": "undo",
+  "solve": [
+   1,
+   1
+  ]
+ },
+ {
+  "start": "5+33-13=19",
+  "final": "5+33-19=19",
+  "tag": "mix",
+  "kind": "undo",
+  "solve": [
+   6,
+   5
+  ]
+ },
+ {
+  "start": "2+29-28=9",
+  "final": "2+29-28=3",
+  "tag": "mix",
+  "kind": "undo",
+  "solve": [
+   8,
+   5
+  ]
+ },
+ {
+  "start": "24+15-33=8",
+  "final": "24+15-33=6",
+  "tag": "mix",
+  "kind": "undo",
+  "solve": [
+   9,
+   1
+  ]
+ },
+ {
+  "start": "5*5=29",
+  "final": "5*5=25",
+  "tag": "mul",
+  "kind": "undo",
+  "solve": [
+   5,
+   1
+  ]
+ },
+ {
+  "start": "5*9=25",
+  "final": "5*5=25",
+  "tag": "mul",
+  "kind": "undo",
+  "solve": [
+   2,
+   1
+  ]
+ },
+ {
+  "start": "3*3=3",
+  "final": "3*3=9",
+  "tag": "mul",
+  "kind": "undo",
+  "solve": [
+   4,
+   5
+  ]
+ },
+ {
+  "start": "9*3=81",
+  "final": "9*9=81",
+  "tag": "mul",
+  "kind": "undo",
+  "solve": [
+   2,
+   5
+  ]
+ },
+ {
+  "start": "6*7=35",
+  "final": "5*7=35",
+  "tag": "mul",
+  "kind": "undo",
+  "solve": [
+   0,
+   4
+  ]
+ },
+ {
+  "start": "3*5=27",
+  "final": "3*9=27",
+  "tag": "mul",
+  "kind": "undo",
+  "solve": [
+   2,
+   1
+  ]
+ },
+ {
+  "start": "7*5=36",
+  "final": "7*5=35",
+  "tag": "mul",
+  "kind": "undo",
+  "solve": [
+   5,
+   4
+  ]
+ },
+ {
+  "start": "5*3=75",
+  "final": "5*3=15",
+  "tag": "mul",
+  "kind": "undo",
+  "solve": [
+   4,
+   0
+  ]
+ },
+ {
+  "start": "4*2=0",
+  "final": "4*2=8",
+  "tag": "mul",
+  "kind": "undo",
+  "solve": [
+   4,
+   6
+  ]
+ },
+ {
+  "start": "3*2=5",
+  "final": "3*2=6",
+  "tag": "mul",
+  "kind": "undo",
+  "solve": [
+   4,
+   4
+  ]
+ }
+]

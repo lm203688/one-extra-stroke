@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Compile Errors: One Extra Stroke — a clay-tablet stroke puzzle. One wedge on the tablet is wrong. Tap a single stroke so the line becomes true again. 60 tablets, six chapters, a fresh daily tablet. Offline, premium, on iPhone and iPad.">
+<title>One Extra Stroke — A Clay-Tablet Stroke Puzzle</title>
+<style>
+  @font-face { font-family:"Tablet Lato"; src:url("web/fonts/Lato-Regular.ttf") format("truetype"); font-weight:400; font-display:swap; }
+  @font-face { font-family:"Tablet Lato"; src:url("web/fonts/Lato-Semibold.ttf") format("truetype"); font-weight:600; font-display:swap; }
+  @font-face { font-family:"Tablet Lato"; src:url("web/fonts/Lato-Bold.ttf") format("truetype"); font-weight:700; font-display:swap; }
+  @font-face { font-family:"Tablet Lato"; src:url("web/fonts/Lato-Black.ttf") format("truetype"); font-weight:900; font-display:swap; }
+  :root { --bg:#17120e; --bg2:#241a13; --bg3:#100c09; --panel:rgba(36,26,19,.86); --line:rgba(224,137,58,.26);
+    --ember:#e0893a; --clay:#c9975f; --clay-hi:#e0b27c; --ink:#2a1a10; --cream:#f0e2c8; --muted:#b3a08a; --sigil:#7fb08a; --warn:#b5533c; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--cream); font-family:"Tablet Lato",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.65; -webkit-font-smoothing:antialiased; }
+  a { color:var(--ember); text-decoration:none; } a:hover { text-decoration:underline; }
+  .bg-wrap { position:fixed; inset:0; z-index:-2; pointer-events:none; background:
+    radial-gradient(820px 560px at 82% 2%, rgba(224,137,58,.20), transparent 64%),
+    radial-gradient(720px 520px at 6% 34%, rgba(201,151,95,.13), transparent 66%),
+    radial-gradient(880px 620px at 50% 94%, rgba(127,176,138,.09), transparent 68%),
+    linear-gradient(180deg, #17120e 0%, #2a1c12 50%, #100c09 100%); }
+  .strata { position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.55; background:
+    repeating-linear-gradient(172deg, transparent 0 92px, rgba(240,226,200,.028) 92px 94px, transparent 94px 210px, rgba(240,226,200,.018) 210px 212px); }
+  .wrap { max-width:1140px; margin:0 auto; padding:0 22px; }
+  header.site { position:sticky; top:0; z-index:20; background:rgba(23,18,14,.88); backdrop-filter:blur(14px); border-bottom:1px solid var(--line); }
+  header.site .wrap { display:flex; align-items:center; gap:18px; min-height:64px; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.09em; color:var(--cream); }
+  .brand img { width:36px; height:36px; border-radius:10px; box-shadow:0 0 16px rgba(224,137,58,.4); }
+  .brand span small { display:block; font-size:10px; letter-spacing:.22em; color:var(--ember); font-weight:700; }
+  nav.top { margin-left:auto; display:flex; flex-wrap:wrap; gap:6px 18px; font-size:13px; letter-spacing:.08em; }
+  nav.top a { color:var(--muted); text-transform:uppercase; font-weight:700; } nav.top a:hover { color:var(--ember); text-decoration:none; }
+  .hero { display:grid; grid-template-columns:1.04fr .96fr; gap:44px; align-items:center; padding:76px 22px 54px; }
+  .kicker { display:inline-flex; align-items:center; gap:10px; font-size:12px; font-weight:700; letter-spacing:.24em; text-transform:uppercase; color:var(--ember); }
+  .kicker::before { content:""; width:28px; height:2px; background:linear-gradient(90deg, var(--ember), var(--clay)); }
+  h1.title { margin:16px 0 6px; font-size:clamp(48px,7.6vw,92px); line-height:.94; letter-spacing:.02em; font-weight:900; color:#fbf0dc; text-shadow:0 0 34px rgba(224,137,58,.30), 0 4px 0 rgba(0,0,0,.35); }
+  .title em { display:block; font-style:normal; font-size:clamp(15px,2.1vw,22px); letter-spacing:.36em; color:var(--clay-hi); margin-top:14px; text-shadow:0 0 18px rgba(224,137,58,.35); }
+  .subtitle { margin:14px 0 14px; font-size:clamp(16px,2vw,20px); font-weight:600; letter-spacing:.06em; color:#ecdcc2; }
+  .lede { margin:0 0 24px; max-width:580px; color:#e2d2ba; font-size:17px; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 26px; padding:0; list-style:none; }
+  .chips li { border:1px solid var(--line); background:rgba(36,26,19,.74); padding:6px 12px; border-radius:999px; font-size:12px; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:#f1e4cf; }
+  .chips li.p { border-color:rgba(224,137,58,.6); color:#ffd9ae; } .chips li.c { border-color:rgba(201,151,95,.55); color:#f3d8b6; } .chips li.v { border-color:rgba(127,176,138,.55); color:#cfe8d5; }
+  .actions { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+  .btn { display:inline-block; padding:12px 20px; border-radius:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; font-size:13px; border:1px solid var(--ember); }
+  .btn.primary { background:linear-gradient(135deg, #e0893a, #f0a95a); color:#1b120b; box-shadow:0 0 28px rgba(224,137,58,.26); }
+  .btn.ghost { color:var(--sigil); border-color:rgba(127,176,138,.55); background:rgba(127,176,138,.06); }
+  .btn:hover { text-decoration:none; transform:translateY(-1px); }
+  .soon { font-size:12px; color:var(--muted); letter-spacing:.06em; }
+  .hero-art { position:relative; display:grid; grid-template-columns:1fr 1fr; gap:14px; align-items:end; }
+  .hero-art::before { content:""; position:absolute; inset:8% -5%; border-radius:50%; background:radial-gradient(circle, rgba(224,137,58,.26), rgba(201,151,95,.14) 52%, transparent 72%); filter:blur(22px); }
+  .hero-art img { position:relative; width:100%; height:auto; display:block; border-radius:18px; border:2px solid rgba(224,137,58,.55); box-shadow:0 0 0 1px rgba(201,151,95,.28), 0 22px 54px rgba(0,0,0,.62), 0 0 44px rgba(224,137,58,.18); }
+  .hero-art img.shift { margin-bottom:34px; }
+  section { padding:56px 0; }
+  .section-head { margin-bottom:26px; }
+  .section-head .eyebrow { font-size:12px; font-weight:700; letter-spacing:.24em; text-transform:uppercase; color:var(--clay-hi); }
+  h2 { margin:8px 0 8px; font-size:clamp(30px,4.2vw,46px); line-height:1.06; letter-spacing:.02em; font-weight:900; color:#fbf0dc; }
+  .section-head p { margin:0; color:var(--muted); max-width:800px; font-size:16px; }
+  .panel { border:1px solid var(--line); background:var(--panel); border-radius:18px; padding:22px; box-shadow:0 18px 50px rgba(0,0,0,.28); }
+  .loop { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .loop .panel h3 { margin:0 0 6px; font-size:19px; color:var(--ember); } .loop .panel p { margin:0; color:#e2d2ba; font-size:15px; }
+  .loop .num { display:inline-grid; place-items:center; width:30px; height:30px; border-radius:9px; border:1px solid rgba(201,151,95,.6); color:var(--clay-hi); font-weight:800; margin-bottom:10px; background:rgba(201,151,95,.10); }
+  .split { display:grid; grid-template-columns:1fr 1fr; gap:38px; align-items:center; }
+  .split.rev .copy { order:2; }
+  .copy h3 { margin:0 0 10px; font-size:clamp(24px,3vw,34px); line-height:1.1; color:#fbf0dc; }
+  .copy p { color:#e2d2ba; margin:0 0 14px; } .copy ul { margin:0 0 18px; padding-left:20px; color:#e2d2ba; } .copy li { margin-bottom:8px; } .copy li b { color:var(--ember); }
+  .copy .eyebrow { font-size:12px; font-weight:700; letter-spacing:.24em; text-transform:uppercase; color:var(--clay-hi); }
+  .phone { width:min(330px,72vw); margin:0 auto; border-radius:30px; padding:9px; border:1px solid rgba(224,137,58,.6); background:linear-gradient(180deg, rgba(48,33,22,.96), rgba(14,10,8,.98)); box-shadow:0 26px 64px rgba(0,0,0,.6), 0 0 46px rgba(224,137,58,.16); }
+  .phone img { display:block; width:100%; height:auto; border-radius:22px; border:1px solid rgba(10,7,5,.9); }
+  .chapter-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:18px; }
+  .chapter { border:1px solid var(--line); background:rgba(26,19,14,.78); border-radius:14px; padding:14px 14px 12px; color:#e2d2ba; position:relative; overflow:hidden; }
+  .chapter::before { content:""; position:absolute; left:0; top:0; bottom:0; width:4px; background:linear-gradient(180deg, var(--ember), rgba(224,137,58,.15)); }
+  .chapter span { display:block; color:var(--clay-hi); font-size:11px; letter-spacing:.14em; text-transform:uppercase; }
+  .chapter b { display:block; color:#fbefd9; font-size:16px; margin:3px 0 5px; }
+  .chapter small { color:var(--muted); font-size:13px; }
+  .stat-row { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:20px; }
+  .stat { text-align:center; padding:16px 10px; border:1px solid var(--line); border-radius:14px; background:rgba(26,19,14,.62); }
+  .stat b { display:block; font-size:30px; color:var(--ember); line-height:1; } .stat span { font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); }
+  .gallery { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  .gallery figure { margin:0; border:1px solid var(--line); background:rgba(26,19,14,.64); border-radius:16px; padding:9px; }
+  .gallery img { width:100%; height:auto; display:block; border-radius:11px; } .gallery figcaption { padding:8px 4px 3px; font-size:13px; color:var(--muted); text-align:center; }
+  .modes { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .modes .panel h3 { margin:0 0 6px; color:var(--ember); font-size:18px; } .modes .panel p { margin:0 0 8px; color:#e2d2ba; font-size:15px; } .modes .panel small { color:var(--muted); font-size:13px; }
+  .closing { text-align:center; padding:64px 22px 76px; } .closing h2 { margin-bottom:10px; } .closing p { color:var(--muted); max-width:640px; margin:0 auto 22px; }
+  footer { border-top:1px solid var(--line); padding:26px 0 40px; color:var(--muted); font-size:14px; }
+  footer .wrap { display:flex; flex-wrap:wrap; gap:12px 22px; justify-content:space-between; align-items:center; } footer a { color:#eddfc8; font-weight:600; }
+  @media (max-width:900px) { .hero { grid-template-columns:1fr; padding-top:46px; } .hero-art { max-width:460px; margin:0 auto; } .loop, .modes, .chapter-grid { grid-template-columns:1fr; } .split { grid-template-columns:1fr; gap:24px; } .split.rev .copy { order:0; } .gallery { grid-template-columns:repeat(2,1fr); } .stat-row { grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:560px) { header.site .wrap { flex-wrap:wrap; padding-top:8px; padding-bottom:8px; } nav.top { margin-left:0; gap:10px 14px; font-size:12px; } .gallery { grid-template-columns:1fr 1fr; gap:10px; } }
+</style>
+</head>
+<body id="top">
+<div class="bg-wrap"></div>
+<div class="strata"></div>
+<header class="site"><div class="wrap">
+  <a class="brand" href="#top"><img src="web/icon.png" alt="One Extra Stroke clay tablet icon"><span>ONE EXTRA STROKE<small>COMPILE ERRORS · VOLUME II</small></span></a>
+  <nav class="top"><a href="#loop">Loop</a><a href="#chapters">Chapters</a><a href="#daily">Daily</a><a href="#gallery">Gallery</a><a href="privacy.html">Privacy</a><a href="support.html">Support</a></nav>
+</div></header>
+
+<section class="hero wrap" style="padding-left:0;padding-right:0;">
+  <div>
+    <span class="kicker">Premium offline clay-tablet puzzle</span>
+    <h1 class="title">ONE EXTRA<br>STROKE<em>COMPILE ERRORS · VOLUME II</em></h1>
+    <p class="subtitle">One wedge is wrong. Make the line true.</p>
+    <p class="lede">A scribe's apprentice left one extra stroke on a clay tablet. Every sign is cut from seven wedges. Tap a single wedge to add or remove exactly one stroke, turn the sign into a digit the scribes know, and watch the tablet seal green.</p>
+    <ul class="chips">
+      <li class="p">60 tablets · 6 chapters</li>
+      <li class="c">One daily tablet</li>
+      <li class="v">Hint glows the sign</li>
+      <li>Offline · No ads · No in-app purchases</li>
+    </ul>
+    <div class="actions">
+      <a class="btn primary" href="#loop">See how it plays</a>
+      <a class="btn ghost" href="support.html">Support</a>
+      <span class="soon">iPhone &amp; iPad · Premium buyout</span>
+    </div>
+  </div>
+  <div class="hero-art">
+    <img class="shift" src="web/shots/shot-01.jpg" alt="One Extra Stroke title screen with a clay tablet reading 4 + 4 = 9">
+    <img src="web/shots/shot-02.jpg" alt="Tablet 01 showing the equation 4 + 4 = 9 cut as seven-segment wedges">
+  </div>
+</section>
+
+<section id="loop">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">The loop</div>
+      <h2>READ. TAP. SEAL.</h2>
+      <p>A tablet is a short arithmetic line carved as matchstick digits. Exactly one stroke in the whole line is wrong. There is no timer, no fail state and no lives — only the next small realisation.</p>
+    </div>
+    <div class="loop">
+      <div class="panel"><span class="num">1</span><h3>Read the line</h3><p>Every digit is built from seven wedges: 0 to 9 in the matchstick shapes. The operators are fixed. Look at the whole equation first — the error is rarely where it seems.</p></div>
+      <div class="panel"><span class="num">2</span><h3>Tap one wedge</h3><p>Tap any wedge to toggle it. An absent wedge is added; a present one is removed. Empty grooves under the signs hint at what a digit could become: 0↔8, 1↔7, 3↔9, 5↔6, 5↔9, 6↔8, 8↔9.</p></div>
+      <div class="panel"><span class="num">3</span><h3>Seal the tablet</h3><p>When every sign is a digit and both sides of the line are equal, the tablet turns true and seals in pale sigil green. No timer, no score — just a clean seal and the next tablet.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="fair" class="wrap">
+  <div class="split">
+    <div class="copy">
+      <span class="eyebrow">The promise</span>
+      <h3>EXACTLY ONE STROKE. ALWAYS.</h3>
+      <p>Before a tablet ships, a generator searches every possible single-wedge toggle on the whole line. A tablet is kept only if it starts out false and <b>exactly one</b> toggle in the entire equation makes it true.</p>
+      <p>That means there is never a second answer hiding in the operators, and never a tablet that needs two moves. When you find the stroke, it clicks — literally.</p>
+      <ul>
+        <li><b>60 tablets</b> across six chapters, hand-tuned from verified generated lines.</li>
+        <li><b>No timer, no fail state, no lives.</b> Wrong taps simply toggle back.</li>
+        <li><b>RESET</b> restores the tablet. <b>HINT</b> glows the glyph that holds the error — not which wedge.</li>
+      </ul>
+    </div>
+    <div class="phone"><img src="web/shots/shot-03.jpg" alt="Tablet 01 with the hint glowing on one sign"></div>
+  </div>
+</section>
+
+<section id="chapters">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">The six chapters</div>
+      <h2>SIXTY TABLETS, SIX LEDGERS.</h2>
+      <p>Each chapter carries one arithmetic family and ten tablets that grow a little longer and a little trickier. The title's CHAPTERS button shows every ledger and how many tablets are true.</p>
+    </div>
+    <div class="chapter-grid">
+      <div class="chapter"><span>Chapter I · 10 tablets</span><b>The Apprentice's Tablet</b><small>One-digit addition. Where every scribe begins.</small></div>
+      <div class="chapter"><span>Chapter II · 10 tablets</span><b>The Gatekeeper's Tally</b><small>One-digit subtraction with a borrowed stroke.</small></div>
+      <div class="chapter"><span>Chapter III · 10 tablets</span><b>The Courthouse Ledger</b><small>Two-digit addition and longer lines.</small></div>
+      <div class="chapter"><span>Chapter IV · 10 tablets</span><b>The Quartermaster's Debt</b><small>Two-digit subtraction with offsets to weigh.</small></div>
+      <div class="chapter"><span>Chapter V · 10 tablets</span><b>The Stone Room</b><small>Three-term mixed addition and subtraction.</small></div>
+      <div class="chapter"><span>Chapter VI · 10 tablets</span><b>The Clay Market</b><small>One-digit multiplication with two-digit products.</small></div>
+    </div>
+    <div class="stat-row">
+      <div class="stat"><b>60</b><span>Tablets</span></div>
+      <div class="stat"><b>6</b><span>Chapters</span></div>
+      <div class="stat"><b>1</b><span>Daily tablet</span></div>
+      <div class="stat"><b>0</b><span>Timers</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="daily">
+  <div class="wrap">
+    <div class="split rev">
+      <div class="copy">
+        <span class="eyebrow">Daily tablet</span>
+        <h3>ONE MORE, EVERY DAY.</h3>
+        <p>The DAILY button opens a date-seeded tablet: one per calendar day, the same tablet on every device. The generator picks a true equation from four families, flips one stroke into a different valid digit, and keeps it only if the result is false and has exactly one single-stroke repair.</p>
+        <p>No server, no streak to lose. Solve today's and the button takes a sigil-green mark until tomorrow. Come back later and it will still be waiting.</p>
+      </div>
+      <div class="phone"><img src="web/shots/shot-06.jpg" alt="A date-seeded daily tablet ready to solve"></div>
+    </div>
+  </div>
+</section>
+
+<section id="modes">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Quiet by design</div>
+      <h2>NO ADS. NO IAP. NO ACCOUNTS.</h2>
+      <p>Everything is unlocked from the first launch. The only choices in SETTINGS are the ones a player should have.</p>
+    </div>
+    <div class="modes">
+      <div class="panel"><h3>Campaign tablets</h3><p>Begin or continue at the first unsolved tablet. Finish a chapter and its card is outlined in sigil green, with a count of how many tablets are true.</p><small>Works offline, progress saved on device</small></div>
+      <div class="panel"><h3>Hints that respect the puzzle</h3><p>Stuck? HINT glows the glyph that holds the error — a whole sign, never the stroke. The search is still yours.</p><small>No penalty, no cooldown, no currency</small></div>
+      <div class="panel"><h3>Settings</h3><p>Sound effects on or off. RESET PROGRESS asks for a second confirming tap and clears solved tablets and daily marks while keeping settings.</p><small>No tracking, no data collected</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Gallery</div>
+      <h2>CLAY, INK AND EMBER.</h2>
+      <p>Warm fired clay on an ink-brown backdrop, thick rounded wedges, ember orange for actions and a pale sigil green when the line comes out true. Built for one thumb on iPhone and iPad.</p>
+    </div>
+    <div class="gallery">
+      <figure><img src="web/shots/shot-01.jpg" alt="One Extra Stroke title screen"><figcaption>Title · 4 + 4 = 9</figcaption></figure>
+      <figure><img src="web/shots/shot-02.jpg" alt="Tablet 01 awaiting its single stroke"><figcaption>Tablet 01 · Read the line</figcaption></figure>
+      <figure><img src="web/shots/shot-03.jpg" alt="Hint glowing on the sign that holds the error"><figcaption>Hint · Glows the sign</figcaption></figure>
+      <figure><img src="web/shots/shot-04.jpg" alt="A sealed true tablet in sigil green"><figcaption>True · The tablet is sealed</figcaption></figure>
+      <figure><img src="web/shots/shot-05.jpg" alt="Six chapter cards with progress bars"><figcaption>Chapters · Six ledgers</figcaption></figure>
+      <figure><img src="web/shots/shot-06.jpg" alt="The daily tablet for 28 December 2026"><figcaption>Daily · 28 Dec 2026</figcaption></figure>
+      <figure><img src="web/shots/shot-07.jpg" alt="Settings screen with sound toggle and reset progress"><figcaption>Settings · Sound and reset</figcaption></figure>
+      <figure><img src="web/shots/shot-08.jpg" alt="A solved daily tablet marked true"><figcaption>Daily solved · One more tomorrow</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <h2>THE TABLET IS TRUE.</h2>
+  <p>One Extra Stroke is a complete premium game: no ads, no in-app purchases, no accounts, no tracking. Everything is unlocked by playing, and every tablet has exactly one answer.</p>
+  <a class="btn primary" href="support.html">Read the rules and support</a>
+</section>
+
+<footer><div class="wrap">
+  <span>One Extra Stroke · v1.0 · iPhone &amp; iPad · Offline · No in-app purchases</span>
+  <span><a href="privacy.html">Privacy</a> · <a href="support.html">Support</a> · <a href="mailto:lm203688@gmail.com">lm203688@gmail.com</a></span>
+</div></footer>
+</body>
+</html>
