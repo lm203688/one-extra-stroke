@@ -71,5 +71,6 @@ The 360×640 design column is centred on the device canvas: `window/stretch/aspe
 - [x] UI smoke over all 60 tablets through the real input path, plus M2 flows
 - [x] M2: daily seeded tablet, chapter select screen, settings, iPad / tall-phone layout and frames
 - [x] Three capture tiers, 8 iPhone and 6 iPad store frames, contact sheet
-- [ ] GitHub repository, GitHub Pages (landing / privacy / support), app icon, iOS export preset, CI build
+- [x] App icon (`assets/icon.png` via `tools/make_icon.py`), iOS export preset (`export_presets.cfg`), GitHub Pages (landing / privacy / support), store metadata + 2.1 review-note draft
+- [x] GitHub repository `lm203688/one-extra-stroke`, Pages live, CI workflow `.github/workflows/ci.yml` green on run 52379230451
 - [ ] App Store Connect record, metadata, screenshots, build 1, review submission with 2.1 notes and a review recording
