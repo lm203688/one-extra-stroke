@@ -26,5 +26,6 @@ Series: Compile Errors · Volume II (first of twelve). Bundle `com.lixing.compil
 | Screenshots | DONE | 8 iPhone (APP_IPHONE_67) + 6 iPad (APP_IPAD_PRO_3GEN_129), all COMPLETE |
 | Privacy | PUBLISHED | Data Not Collected, published by Xing Li |
 | Availability | DONE | 175 rows, 174 available, only CHN off |
-| Review detail | DONE | id ed00b218-e6ac-4f8e-9649-78f1d3cb7e7f, notes 2399 chars |
+| Review detail | DONE | id ed00b218-e6ac-4f8e-9649-78f1d3cb7e7f, notes 3446 chars |
+| Review recording (Guideline 2.1) | ATTACHED | one-extra-stroke-1.0-review-recording.mp4 (720×1280, 20 fps, 69.7 s, H.264, no audio, black-free) via x11-demo run 52422908652; attachment add48d11-34fc-46ec-8647-0db5d169fa73 COMPLETE; notes section "8. Review recording" added |
 | App Store link | LIVE (after approval) | https://apps.apple.com/app/id6853384619 |
