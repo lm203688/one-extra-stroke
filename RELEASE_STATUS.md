@@ -17,8 +17,14 @@ Series: Compile Errors · Volume II (first of twelve). Bundle `com.lixing.compil
 | GitHub repo + Pages | DONE | https://github.com/lm203688/one-extra-stroke (public, main 10f4d2a), Pages from main / |
 | GitHub CI (ci.yml) | GREEN | run 52379230451 on 10f4d2a, all 15 steps success; artifact oneextrastroke-shots 4.6 MB |
 | Metadata + review notes draft | DONE | docs/APP_STORE_METADATA_DRAFT.md |
-| Archive workflow (Xcode 27) | PENDING | followdeck-ios workflow oneextrastroke-ios-archive.yml |
-| Bundle ID + ASC App record | PENDING | web-only app record creation |
-| Build 1 upload + attach | PENDING | |
-| Submit for App Review | PENDING | |
-| App Store link | PENDING | https://apps.apple.com/app/id<APP_ID> after approval |
+| Archive workflow (Xcode 27) | DONE | followdeck-ios workflow oneextrastroke-ios-archive.yml, run 52419758116 all steps success |
+| Bundle ID + ASC App record | DONE | bundle 98Z3Z3Z83U; App Apple ID 6853384619, listing name "One Extra Stroke" created via ASC web |
+| Build 1 upload + attach | DONE | build 1 075c6112-0ee2-4ba7-a349-8807bbc79c4a VALID (min iOS 16.0, encrypt False), attached to version 1.0 and Internal group |
+| Submit for App Review | SUBMITTED | submission 08098f37-0009-4965-af9d-9de8871df21e WAITING_FOR_REVIEW, submitted 2026-12-29T00:55:19.737Z; version 1.0 WAITING_FOR_REVIEW |
+| Metadata / categories / age | DONE | GAMES + GAMES_PUZZLE + GAMES_BOARD, 4+, copyright 2026 Xing Li, subtitle "Clay tablet stroke puzzle" |
+| Price | DONE | USD 2.99 schedule (price point 10036) |
+| Screenshots | DONE | 8 iPhone (APP_IPHONE_67) + 6 iPad (APP_IPAD_PRO_3GEN_129), all COMPLETE |
+| Privacy | PUBLISHED | Data Not Collected, published by Xing Li |
+| Availability | DONE | 175 rows, 174 available, only CHN off |
+| Review detail | DONE | id ed00b218-e6ac-4f8e-9649-78f1d3cb7e7f, notes 2399 chars |
+| App Store link | LIVE (after approval) | https://apps.apple.com/app/id6853384619 |
